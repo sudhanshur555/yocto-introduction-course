@@ -1,0 +1,9 @@
+# From the project directory, with an AArch64 toolchain on PATH:
+export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-gnu-}"
+make clean
+make
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -Ws hello | grep print_message
+"${CROSS_COMPILE}readelf" -d libmessage.so
+"${CROSS_COMPILE}readelf" -Ws libmessage.so | grep -E "print_message|puts"
